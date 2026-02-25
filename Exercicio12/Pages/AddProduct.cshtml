@@ -1,0 +1,29 @@
+﻿@page
+@model Exercicio8.Pages.AddProductModel
+@{
+    <h1>Adicionar Produto</h1>
+
+    <form method="post">
+        <div>
+            <label>Nome:</label>
+            <input type="text" asp-for="Nome" required />
+        </div>
+        <br />
+        <div>
+            <label>Preço:</label>
+            <input type="number" asp-for="Preco" step="0.01" required />
+        </div>
+        <br />
+        <button type="submit">Cadastrar</button>
+    </form>
+
+    @if (Model.Enviado)
+    {
+        <hr />
+        <h2>Produto cadastrado:</h2>
+        <p><strong>Nome:</strong> @Model.Nome</p>
+        <p><strong>Preço:</strong> R$ @Model.Preco</p>
+    }
+
+    <a asp-page="/Index">Voltar para Home</a>
+}

@@ -1,0 +1,35 @@
+﻿@page
+@model Exercicio8.Pages.AddEventModel
+@{
+    <h1>Cadastrar Evento</h1>
+
+    <form method="post">
+        <div>
+            <label>Título:</label>
+            <input asp-for="Evento.Titulo" required />
+        </div>
+        <br />
+        <div>
+            <label>Data:</label>
+            <input asp-for="Evento.Data" type="date" required />
+        </div>
+        <br />
+        <div>
+            <label>Local:</label>
+            <input asp-for="Evento.Local" required />
+        </div>
+        <br />
+        <button type="submit">Cadastrar Evento</button>
+    </form>
+
+    @if (Model.Enviado)
+    {
+        <hr />
+        <h2>Evento cadastrado com sucesso</h2>
+        <p><strong>Título:</strong> @Model.Evento.Titulo</p>
+        <p><strong>Data:</strong> @Model.Evento.Data.ToShortDateString()</p>
+        <p><strong>Local:</strong> @Model.Evento.Local</p>
+    }
+
+    <a asp-page="/Index">Voltar para Home</a>
+}

@@ -1,0 +1,20 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Lista de produtos</h1>
+</div>
+
+<ul>
+    @foreach (var produto in Model.Produtos)
+    {
+        <li>
+            <strong>@produto.Nome</strong> -
+            R$ @produto.Preco
+        </li>
+    }
+</ul>
+
